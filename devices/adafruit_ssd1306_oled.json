@@ -1,0 +1,68 @@
+{
+  "id": "adafruit_ssd1306_oled",
+  "name": "Adafruit 128x64 OLED, STEMMA QT (I2C)",
+  "vendor": "Adafruit",
+  "url": "https://www.adafruit.com/product/938",
+  "verified": true,
+  "power": {
+    "vin_max": 5.5,
+    "vin_nom": 3.3,
+    "logic_max": 3.6,
+    "ma": 20,
+    "i2c_khz": 400,
+    "connector": "stemma_qt"
+  },
+  "pins": [
+    {
+      "role": "GND",
+      "kind": "ground"
+    },
+    {
+      "role": "VIN",
+      "kind": "power"
+    },
+    {
+      "role": "3Vo",
+      "kind": "nc",
+      "note": "3.3 V regulator output, left unconnected"
+    },
+    {
+      "role": "CS",
+      "kind": "signal",
+      "direction": "in",
+      "note": "chip select, unused in I2C mode"
+    },
+    {
+      "role": "Rst",
+      "kind": "signal",
+      "direction": "in",
+      "note": "reset"
+    },
+    {
+      "role": "DC",
+      "kind": "signal",
+      "direction": "in",
+      "note": "data/command, unused in I2C mode"
+    },
+    {
+      "role": "A0",
+      "kind": "signal",
+      "direction": "in",
+      "note": "I2C address strap, high for 0x3D"
+    },
+    {
+      "role": "Clk",
+      "kind": "signal",
+      "bus": "i2c",
+      "direction": "inout"
+    },
+    {
+      "role": "Data",
+      "kind": "signal",
+      "bus": "i2c",
+      "direction": "inout",
+      "address": "0x3D"
+    }
+  ],
+  "notes": "Pin order read off the board's silkscreen (product 938 photo, 2026-12-08): GND, VIN, 3Vo, CS, Rst, DC, A0, Clk, Data, with the square pad marking pin 1 as GND. 3Vo is the on-board 3.3 V regulator output and is left unconnected. The board is I2C by default at 0x3D; opening J1/J2 makes it SPI, in which case Clk is SCK, Data is MOSI and CS and DC are used. Two STEMMA QT sockets (J1, J2) carry power."
+}

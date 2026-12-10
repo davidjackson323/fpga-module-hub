@@ -1,0 +1,56 @@
+{
+  "id": "adafruit_bme280",
+  "name": "Adafruit BME280 breakout, STEMMA QT (I2C or SPI)",
+  "vendor": "Adafruit",
+  "url": "https://www.adafruit.com/product/2652",
+  "verified": true,
+  "power": {
+    "vin_max": 5.5,
+    "vin_nom": 3.3,
+    "logic_max": 3.6,
+    "ma": 5,
+    "i2c_khz": 400,
+    "connector": "stemma_qt"
+  },
+  "pins": [
+    {
+      "role": "VIN",
+      "kind": "power"
+    },
+    {
+      "role": "3Vo",
+      "kind": "nc",
+      "note": "3.3 V regulator output, left unconnected"
+    },
+    {
+      "role": "GND",
+      "kind": "ground"
+    },
+    {
+      "role": "SCK",
+      "kind": "signal",
+      "bus": "i2c",
+      "direction": "inout"
+    },
+    {
+      "role": "SDO",
+      "kind": "signal",
+      "direction": "in",
+      "note": "address strap, high for 0x77"
+    },
+    {
+      "role": "SDI",
+      "kind": "signal",
+      "bus": "i2c",
+      "direction": "inout",
+      "address": "0x77"
+    },
+    {
+      "role": "CS",
+      "kind": "signal",
+      "direction": "in",
+      "note": "chip select, unused in I2C mode"
+    }
+  ],
+  "notes": "Pin order read off the board's silkscreen (adafruit.com/product/2652 photo, 2026-12-09): VIN, 3Vo, GND, SCK, SDO, SDI, CS, with the square pad marking pin 1 as VIN. The back silkscreen says \"Default I2C Addr 0x77\" with an Addr jumper, and \"VLogic/Vcc: 3-5VDC\". Two STEMMA QT sockets carry power; the header's VIN and GND carry it too. In SPI mode SCK is SCK, SDI is MOSI, SDO is MISO and CS is chip select."
+}

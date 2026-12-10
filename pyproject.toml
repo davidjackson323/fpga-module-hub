@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hubcfg"
+version = "0.1.0"
+description = "Configuration toolchain for the FPGA module hub"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = ["hubcfg"]
+
+[tool.setuptools.package-dir]
+hubcfg = "tools/hubcfg"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

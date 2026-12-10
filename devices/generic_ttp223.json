@@ -1,0 +1,14 @@
+{
+  "id": "generic_ttp223",
+  "name": "TTP223 touch pad (1-bit output)",
+  "vendor": "generic",
+  "url": "",
+  "verified": false,
+  "power": { "vin_max": 5.5, "vin_nom": 3.3, "logic_max": 3.6, "ma": 2 },
+  "pins": [
+    { "role": "VCC", "kind": "power" },
+    { "role": "GND", "kind": "ground" },
+    { "role": "OUT", "kind": "signal", "direction": "out", "polarity": "active_high" }
+  ],
+  "notes": "Output goes high on touch. Many boards drive it active-low instead - check the board."
+}

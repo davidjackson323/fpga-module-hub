@@ -1,0 +1,6 @@
+artifacts/
+.venv/
+__pycache__/
+*.pyc
+*.vvp
+.pytest_cache/

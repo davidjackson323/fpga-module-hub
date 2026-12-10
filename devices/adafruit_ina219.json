@@ -1,0 +1,44 @@
+{
+  "id": "adafruit_ina219",
+  "name": "Adafruit INA219 current sensor (I2C)",
+  "vendor": "Adafruit",
+  "url": "https://www.adafruit.com/product/3655",
+  "verified": false,
+  "power": {
+    "vin_max": 5.5,
+    "vin_nom": 3.3,
+    "logic_max": 3.6,
+    "ma": 3,
+    "i2c_khz": 400
+  },
+  "pins": [
+    {
+      "role": "VCC",
+      "kind": "power"
+    },
+    {
+      "role": "GND",
+      "kind": "ground"
+    },
+    {
+      "role": "SDA",
+      "kind": "signal",
+      "bus": "i2c",
+      "direction": "inout",
+      "address": "0x40"
+    },
+    {
+      "role": "SCL",
+      "kind": "signal",
+      "bus": "i2c",
+      "direction": "inout"
+    },
+    {
+      "role": "ADDR",
+      "kind": "signal",
+      "direction": "in",
+      "note": "address strap"
+    }
+  ],
+  "notes": "The breakout described here is the older five pin header version (VCC, GND, SDA, SCL, ADDR). Adafruit's current INA219 (product 904) is the HIGH SIDE variant: a green screw terminal block for Vin+/Vin- and a two row of three pads (GND, SDA, VIN+ on one row, VCC, SCL, VIN- on the other), which does not plug into a header slot. This manifest therefore describes the legacy part and stays unverified."
+}

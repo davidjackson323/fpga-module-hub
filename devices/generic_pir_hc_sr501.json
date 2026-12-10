@@ -1,0 +1,14 @@
+{
+  "id": "generic_pir_hc_sr501",
+  "name": "HC-SR501 PIR motion sensor",
+  "vendor": "generic",
+  "url": "",
+  "verified": false,
+  "power": { "vin_max": 5.5, "vin_nom": 5.0, "logic_max": 3.6, "ma": 15 },
+  "pins": [
+    { "role": "VCC", "kind": "power" },
+    { "role": "OUT", "kind": "signal", "direction": "out", "polarity": "active_high" },
+    { "role": "GND", "kind": "ground" }
+  ],
+  "notes": "Header order is usually VCC, OUT, GND - the pwr_split slot matches it."
+}

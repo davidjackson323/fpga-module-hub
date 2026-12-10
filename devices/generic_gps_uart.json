@@ -1,0 +1,15 @@
+{
+  "id": "generic_gps_uart",
+  "name": "GPS / serial module (UART)",
+  "vendor": "generic",
+  "url": "",
+  "verified": false,
+  "power": { "vin_max": 5.5, "vin_nom": 3.3, "logic_max": 3.6, "ma": 40, "baud": 9600 },
+  "pins": [
+    { "role": "VCC", "kind": "power" },
+    { "role": "GND", "kind": "ground" },
+    { "role": "TX", "kind": "signal", "bus": "uart", "direction": "out" },
+    { "role": "RX", "kind": "signal", "bus": "uart", "direction": "in" }
+  ],
+  "notes": "Carrier carries one UART, so only one serial module at a time."
+}

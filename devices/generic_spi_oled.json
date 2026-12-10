@@ -1,0 +1,18 @@
+{
+  "id": "generic_spi_oled",
+  "name": "SPI OLED module (SPI bus)",
+  "vendor": "generic",
+  "url": "",
+  "verified": false,
+  "power": { "vin_max": 5.5, "vin_nom": 3.3, "logic_max": 3.6, "ma": 20, "spi_mode": 0 },
+  "pins": [
+    { "role": "CS", "kind": "signal", "bus": "spi", "direction": "in" },
+    { "role": "DC", "kind": "signal", "direction": "in" },
+    { "role": "RST", "kind": "signal", "direction": "in" },
+    { "role": "VCC", "kind": "power" },
+    { "role": "GND", "kind": "ground" },
+    { "role": "SCK", "kind": "signal", "bus": "spi", "direction": "in" },
+    { "role": "MOSI", "kind": "signal", "bus": "spi", "direction": "in" }
+  ],
+  "notes": "Write-only module: no MISO, so it costs no FPGA->MCU line."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "generic_nrf24",
+  "name": "nRF24L01+ radio module",
+  "vendor": "generic",
+  "url": "",
+  "verified": false,
+  "power": { "vin_max": 5.5, "vin_nom": 3.3, "logic_max": 3.6, "ma": 13, "spi_mode": 0 },
+  "pins": [
+    { "role": "GND", "kind": "ground" },
+    { "role": "VCC", "kind": "power" },
+    { "role": "CE", "kind": "signal", "direction": "in" },
+    { "role": "CSN", "kind": "signal", "bus": "spi", "direction": "in" },
+    { "role": "SCK", "kind": "signal", "bus": "spi", "direction": "in" },
+    { "role": "MOSI", "kind": "signal", "bus": "spi", "direction": "in" },
+    { "role": "MISO", "kind": "signal", "bus": "spi", "direction": "out" },
+    { "role": "IRQ", "kind": "signal", "direction": "out", "polarity": "active_low" }
+  ],
+  "notes": "GND-first header order; CE is a plain input, IRQ a plain output."
+}

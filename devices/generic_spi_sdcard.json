@@ -1,0 +1,17 @@
+{
+  "id": "generic_spi_sdcard",
+  "name": "SPI microSD breakout (SPI bus)",
+  "vendor": "generic",
+  "url": "",
+  "verified": false,
+  "power": { "vin_max": 5.5, "vin_nom": 3.3, "logic_max": 3.6, "ma": 100, "spi_mode": 0 },
+  "pins": [
+    { "role": "CS", "kind": "signal", "bus": "spi", "direction": "in" },
+    { "role": "MOSI", "kind": "signal", "bus": "spi", "direction": "in" },
+    { "role": "MISO", "kind": "signal", "bus": "spi", "direction": "out" },
+    { "role": "SCK", "kind": "signal", "bus": "spi", "direction": "in" },
+    { "role": "VCC", "kind": "power" },
+    { "role": "GND", "kind": "ground" }
+  ],
+  "notes": "MISO costs one FPGA->MCU line; CS is per-slot so a second card takes another slot."
+}

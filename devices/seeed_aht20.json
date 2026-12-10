@@ -1,0 +1,15 @@
+{
+  "id": "seeed_aht20",
+  "name": "Seeed AHT20 humidity + temperature (I2C)",
+  "vendor": "Seeed",
+  "url": "https://www.seeedstudio.com/AHT20-Humidity-and-Temperature-Sensor.html",
+  "verified": false,
+  "power": { "vin_max": 5.5, "vin_nom": 3.3, "logic_max": 3.6, "ma": 2, "i2c_khz": 400 },
+  "pins": [
+    { "role": "VCC", "kind": "power" },
+    { "role": "GND", "kind": "ground" },
+    { "role": "SDA", "kind": "signal", "bus": "i2c", "direction": "inout", "address": "0x38" },
+    { "role": "SCL", "kind": "signal", "bus": "i2c", "direction": "inout" }
+  ],
+  "notes": "Same I2C address as the AHT10 and AHT15."
+}
