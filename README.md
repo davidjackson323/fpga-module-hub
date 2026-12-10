@@ -152,6 +152,9 @@ Two pieces answer the awkward cases directly:
 - **The shim** - a passive adapter that lets a module with any pin order fit
   any slot: `hubcfg shim --dev <module>` emits the netlist and a drawing.
 
+`docs/NEXT.md` is the honest list of what is left, in the order it blocks
+something.
+
 See `docs/ARCHITECTURE.md` for the reasoning, `docs/AI-PLANNING.md` for how
 the AI fits into the loop, `docs/MATRIX-OPTION.md` for the crosspoint matrix
 idea compared against this one, cost and all, `docs/MATRIX-BOARD.md` for the
