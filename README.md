@@ -7,18 +7,57 @@ Add modules to a circuit without soldering them to each other.
 > or just watch it. The copy inside my notes workspace is a working mirror;
 > `tools/publish.sh` syncs it up.
 
-The idea: an FPGA sits between a microcontroller and a row of connectors. It
-does the wiring. You hand it a description of the modules you plugged in, and
-it connects them - power, ground, I2C, SPI, UART, plain GPIO - so nothing has
-to be wired by hand and nothing has to be breadboarded.
+## The goal
+
+> **Build a carrier board and hub firmware that let a person plug an
+> off-the-shelf microcontroller into one socket and a module into another, and
+> have the hub identify both, work out what connects to what, and make the
+> connections - power, ground, I2C, SPI, UART, GPIO - with no hand-wiring,
+> and without the person needing to know either board's pin order in advance.**
+
+The hub takes both ends seriously. On the left, a **microcontroller matrix**:
+a Pico 2 W, an Uno, anything else with the right footprint, in any socket, and
+the hub works out what its pins mean. On the right, a **module matrix**: the
+modules you actually buy, any socket, any pin order. In the middle, an FPGA
+that is the intermediary - it holds the crossbar that does the routing, the
+SPI/I2C/UART engines that carry the traffic, and the detection that works out
+who is plugged in.
 
 ```
    AI / manifest                plan                route table
    "BME280 on I2C 0x77"  ->  hubcfg plan  ->  FPGA fabric
                                   |                    |
-                            silkscreen              MCU <-> modules
+                            silkscreen          MCU matrix <-> module matrix
                             host tree
 ```
+
+### What "done" looks like
+
+1. A microcontroller goes into **any** socket and a module into **any** other,
+   and they work together - neither one's pin order known in advance.
+2. The hub **finds** both: the microcontroller identifies itself, the module
+   answers a bus scan.
+3. **Several modules at once**, sharing a bus where the protocol allows it.
+4. The microcontroller **drives and reads** the modules through the hub, and is
+   told when a module's state changes.
+5. The AI writes the module's description; the hub **refuses** anything wrong,
+   and says why.
+6. A **wrong pin order cannot damage the board** - the rails are switched and
+   fused, and the hub reports the fault.
+7. **One USB-C** programs the FPGA and the microcontroller, wherever they are
+   plugged in.
+8. The whole thing goes from "a module and a description" to "working" with
+   **no hand-wiring** at any step.
+
+### What this is not
+
+- The hub does **not** run the module's firmware. It moves wires; the host's
+  code drives the module.
+- The hub does **not** guess a pin order. It discovers one by trying
+  permutations over the crosspoint, or it is declared. A wrong guess is a
+  fault, not a feature.
+- v1 is **not** a production board. It is a carrier you can build and a
+  toolchain that produces the plan.
 
 ## The pieces
 
