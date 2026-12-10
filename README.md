@@ -2,6 +2,11 @@
 
 Add modules to a circuit without soldering them to each other.
 
+> **This repository is the canonical one:**
+> <https://github.com/davidjackson323/fpga-module-hub> - clone it, send changes,
+> or just watch it. The copy inside my notes workspace is a working mirror;
+> `tools/publish.sh` syncs it up.
+
 The idea: an FPGA sits between a microcontroller and a row of connectors. It
 does the wiring. You hand it a description of the modules you plugged in, and
 it connects them - power, ground, I2C, SPI, UART, plain GPIO - so nothing has
